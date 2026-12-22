@@ -5866,7 +5866,7 @@ function asArray(value) {
 
 },{}]},{},[13]);
 </script>
-<script>(function (root, factory) {
+<script>(function(root, factory) {
 	if (typeof define === 'function' && define.amd) {
 		// AMD. Register as an anonymous module.
 		define(['leaflet'], factory);
@@ -5877,11 +5877,11 @@ function asArray(value) {
 		// Assume Leaflet is loaded into global object L already
 		factory(L);
 	}
-}(this, function (L) {
+}(this, function(L) {
 	'use strict';
 
 	L.TileLayer.Provider = L.TileLayer.extend({
-		initialize: function (arg, options) {
+		initialize: function(arg, options) {
 			var providers = L.TileLayer.Provider.providers;
 
 			var parts = arg.split('.');
@@ -5920,12 +5920,13 @@ function asArray(value) {
 
 			// replace attribution placeholders with their values from toplevel provider attribution,
 			// recursively
-			var attributionReplacer = function (attr) {
+			var attributionReplacer = function(attr) {
 				if (attr.indexOf('{attribution.') === -1) {
 					return attr;
 				}
-				return attr.replace(/\{attribution.(\w*)\}/g,
-					function (match, attributionName) {
+				return attr.replace(
+					/\{attribution.(\w*)\}/g,
+					function(match, attributionName) {
 						return attributionReplacer(providers[attributionName].options.attribution);
 					}
 				);
@@ -5987,6 +5988,12 @@ function asArray(value) {
 					options: {
 						attribution: '{attribution.OpenStreetMap}, Tiles courtesy of <a href="http://www.openstreetmap.bzh/" target="_blank">Breton OpenStreetMap Team</a>',
 						bounds: [[46.2, -5.5], [50, 0.7]]
+					}
+				},
+				CAT: {
+					url: 'https://tile.openstreetmap.bzh/ca/{z}/{x}/{y}.png',
+					options: {
+						attribution: '{attribution.OpenStreetMap}, Tiles courtesy of <a href="https://www.openstreetmap.cat" target="_blank">Breton OpenStreetMap Team</a>',
 					}
 				}
 			}
@@ -6076,6 +6083,17 @@ function asArray(value) {
 			variants: {
 				AlidadeSmooth: 'alidade_smooth',
 				AlidadeSmoothDark: 'alidade_smooth_dark',
+				AlidadeSatellite: {
+					options: {
+						attribution:
+						  '&copy; CNES, Distribution Airbus DS, © Airbus DS, © PlanetObserver (Contains Copernicus Data) | ' +
+							'&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> ' +
+							'&copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> ' +
+							'{attribution.OpenStreetMap}',
+						variant: 'alidade_satellite',
+						ext: 'jpg',
+					}
+				},
 				OSMBright: 'osm_bright',
 				Outdoors: 'outdoors',
 				StamenToner: {
@@ -6193,7 +6211,7 @@ function asArray(value) {
 			}
 		},
 		Thunderforest: {
-			url: 'https://{s}.tile.thunderforest.com/{variant}/{z}/{x}/{y}.png?apikey={apikey}',
+			url: 'https://{s}.tile.thunderforest.com/{variant}/{z}/{x}/{y}{r}.png?apikey={apikey}',
 			options: {
 				attribution:
 					'&copy; <a href="http://www.thunderforest.com/">Thunderforest</a>, {attribution.OpenStreetMap}',
@@ -6225,6 +6243,17 @@ function asArray(value) {
 				Neighbourhood: 'neighbourhood'
 			}
 		},
+		BaseMapDE: {
+			url: 'https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/{variant}/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png',
+			options: {
+				attribution: 'Map data: &copy; <a href="http://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>',
+				variant: 'de_basemapde_web_raster_farbe',
+			},
+			variants: {
+				Color: 'de_basemapde_web_raster_farbe',
+				Grey: 'de_basemapde_web_raster_grau'
+			}
+		},
 		CyclOSM: {
 			url: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
 			options: {
@@ -6233,15 +6262,14 @@ function asArray(value) {
 			}
 		},
 		Jawg: {
-			url: 'https://{s}.tile.jawg.io/{variant}/{z}/{x}/{y}{r}.png?access-token={accessToken}',
+			url: 'https://tile.jawg.io/{variant}/{z}/{x}/{y}{r}.png?access-token={accessToken}',
 			options: {
 				attribution:
-					'<a href="http://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> ' +
+					'<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> ' +
 					'{attribution.OpenStreetMap}',
 				minZoom: 0,
 				maxZoom: 22,
-				subdomains: 'abcd',
-				variant: 'jawg-terrain',
+				variant: 'jawg-streets',
 				// Get your own Jawg access token here : https://www.jawg.io/lab/
 				// NB : this is a demonstration key that comes with no guarantee
 				accessToken: '<insert your access token here>',
@@ -6249,6 +6277,7 @@ function asArray(value) {
 			variants: {
 				Streets: 'jawg-streets',
 				Terrain: 'jawg-terrain',
+				Lagoon: 'jawg-lagoon',
 				Sunny: 'jawg-sunny',
 				Dark: 'jawg-dark',
 				Light: 'jawg-light',
@@ -6283,9 +6312,9 @@ function asArray(value) {
 				maxZoom: 21
 			},
 			variants: {
-				Streets: 'streets',
-				Basic: 'basic',
-				Bright: 'bright',
+				Streets: 'streets-v2',
+				Basic: 'basic-v2',
+				Bright: 'bright-v2',
 				Pastel: 'pastel',
 				Positron: 'positron',
 				Hybrid: {
@@ -6294,9 +6323,35 @@ function asArray(value) {
 						ext: 'jpg'
 					}
 				},
-				Toner: 'toner',
-				Topo: 'topo',
-				Voyager: 'voyager'
+				Toner: 'toner-v2',
+				Topo: 'topo-v2',
+				Voyager: 'voyager-v2',
+				Ocean: 'ocean',
+				Backdrop: 'backdrop',
+				Dataviz: 'dataviz',
+				DatavizLight: 'dataviz-light',
+				DatavizDark: 'dataviz-dark',
+				Aquarelle: {
+					options: {
+						variant: 'aquarelle',
+						ext: 'webp'
+					}
+				},
+				Landscape: 'landscape',
+				Openstreetmap: {
+					options: {
+						variant: 'openstreetmap',
+						ext: 'jpg'
+					}
+				},
+				Outdoor: 'outdoor-v2',
+				Satellite: {
+					options: {
+						variant: 'satellite',
+						ext: 'jpg'
+					}
+				},
+				Winter: 'winter-v2',
 			}
 		},
 		TomTom: {
@@ -6329,14 +6384,6 @@ function asArray(value) {
 						attribution:
 							'{attribution.Esri} &mdash; ' +
 							'Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
-					}
-				},
-				DeLorme: {
-					options: {
-						variant: 'Specialty/DeLorme_World_Base_Map',
-						minZoom: 1,
-						maxZoom: 11,
-						attribution: '{attribution.Esri} &mdash; Copyright: &copy;2012 DeLorme'
 					}
 				},
 				WorldTopoMap: {
@@ -6423,147 +6470,29 @@ function asArray(value) {
 				Snow: 'snow'
 			}
 		},
+
 		HERE: {
-			/*
-			 * HERE maps, formerly Nokia maps.
-			 * These basemaps are free, but you need an api id and app key. Please sign up at
-			 * https://developer.here.com/plans
-			 */
-			url:
-				'https://{s}.{base}.maps.api.here.com/maptile/2.1/' +
-				'{type}/{mapID}/{variant}/{z}/{x}/{y}/{size}/{format}?' +
-				'app_id={app_id}&app_code={app_code}&lg={language}',
-			options: {
-				attribution:
-					'Map &copy; 1987-' + new Date().getFullYear() + ' <a href="http://developer.here.com">HERE</a>',
-				subdomains: '1234',
-				mapID: 'newest',
-				'app_id': '<insert your app_id here>',
-				'app_code': '<insert your app_code here>',
-				base: 'base',
-				variant: 'normal.day',
-				maxZoom: 20,
-				type: 'maptile',
-				language: 'eng',
-				format: 'png8',
-				size: '256'
-			},
-			variants: {
-				normalDay: 'normal.day',
-				normalDayCustom: 'normal.day.custom',
-				normalDayGrey: 'normal.day.grey',
-				normalDayMobile: 'normal.day.mobile',
-				normalDayGreyMobile: 'normal.day.grey.mobile',
-				normalDayTransit: 'normal.day.transit',
-				normalDayTransitMobile: 'normal.day.transit.mobile',
-				normalDayTraffic: {
-					options: {
-						variant: 'normal.traffic.day',
-						base: 'traffic',
-						type: 'traffictile'
-					}
-				},
-				normalNight: 'normal.night',
-				normalNightMobile: 'normal.night.mobile',
-				normalNightGrey: 'normal.night.grey',
-				normalNightGreyMobile: 'normal.night.grey.mobile',
-				normalNightTransit: 'normal.night.transit',
-				normalNightTransitMobile: 'normal.night.transit.mobile',
-				reducedDay: 'reduced.day',
-				reducedNight: 'reduced.night',
-				basicMap: {
-					options: {
-						type: 'basetile'
-					}
-				},
-				mapLabels: {
-					options: {
-						type: 'labeltile',
-						format: 'png'
-					}
-				},
-				trafficFlow: {
-					options: {
-						base: 'traffic',
-						type: 'flowtile'
-					}
-				},
-				carnavDayGrey: 'carnav.day.grey',
-				hybridDay: {
-					options: {
-						base: 'aerial',
-						variant: 'hybrid.day'
-					}
-				},
-				hybridDayMobile: {
-					options: {
-						base: 'aerial',
-						variant: 'hybrid.day.mobile'
-					}
-				},
-				hybridDayTransit: {
-					options: {
-						base: 'aerial',
-						variant: 'hybrid.day.transit'
-					}
-				},
-				hybridDayGrey: {
-					options: {
-						base: 'aerial',
-						variant: 'hybrid.grey.day'
-					}
-				},
-				hybridDayTraffic: {
-					options: {
-						variant: 'hybrid.traffic.day',
-						base: 'traffic',
-						type: 'traffictile'
-					}
-				},
-				pedestrianDay: 'pedestrian.day',
-				pedestrianNight: 'pedestrian.night',
-				satelliteDay: {
-					options: {
-						base: 'aerial',
-						variant: 'satellite.day'
-					}
-				},
-				terrainDay: {
-					options: {
-						base: 'aerial',
-						variant: 'terrain.day'
-					}
-				},
-				terrainDayMobile: {
-					options: {
-						base: 'aerial',
-						variant: 'terrain.day.mobile'
-					}
-				}
-			}
-		},
-		HEREv3: {
+
 			/*
 			 * HERE maps API Version 3.
+			 * documentation at: https://www.here.com/docs/bundle/raster-tile-api-developer-guide/page/README.html
 			 * These basemaps are free, but you need an API key. Please sign up at
-			 * https://developer.here.com/plans
+			 * https://platform.here.com/portal/
+			 * Subscription remains for free, pricing details can be found here: https://www.here.com/get-started/pricing
 			 * Version 3 deprecates the app_id and app_code access in favor of apiKey
-			 *
-			 * Supported access methods as of 2019/12/21:
-			 * @see https://developer.here.com/faqs#access-control-1--how-do-you-control-access-to-here-location-services
 			 */
 			url:
-				'https://{s}.{base}.maps.ls.hereapi.com/maptile/2.1/' +
-				'{type}/{mapID}/{variant}/{z}/{x}/{y}/{size}/{format}?' +
-				'apiKey={apiKey}&lg={language}',
+				'https://maps.hereapi.com/v3/base/mc/' + // new base url for HERE maptile v3 api
+				'{z}/{x}/{y}/{format}?style={variant}&size={size}' + // slightly modified parameters
+				'&apiKey={app_id}&lg={language}', // replacing app-id with apikey
 			options: {
 				attribution:
-					'Map &copy; 1987-' + new Date().getFullYear() + ' <a href="http://developer.here.com">HERE</a>',
+					'Map &copy; 1987-' + new Date().getFullYear() + ' <a href="http://platform.here.com">HERE</a>',
 				subdomains: '1234',
 				mapID: 'newest',
-				apiKey: '<insert your apiKey here>',
+				apiKey: '<insert your apiKey here>', // switching from appid and appcode to apikey
 				base: 'base',
-				variant: 'normal.day',
+				variant: 'explore.day',
 				maxZoom: 20,
 				type: 'maptile',
 				language: 'eng',
@@ -6571,21 +6500,17 @@ function asArray(value) {
 				size: '256'
 			},
 			variants: {
-				normalDay: 'normal.day',
-				normalDayCustom: 'normal.day.custom',
-				normalDayGrey: 'normal.day.grey',
-				normalDayMobile: 'normal.day.mobile',
-				normalDayGreyMobile: 'normal.day.grey.mobile',
-				normalDayTransit: 'normal.day.transit',
-				normalDayTransitMobile: 'normal.day.transit.mobile',
-				normalNight: 'normal.night',
-				normalNightMobile: 'normal.night.mobile',
-				normalNightGrey: 'normal.night.grey',
-				normalNightGreyMobile: 'normal.night.grey.mobile',
-				normalNightTransit: 'normal.night.transit',
-				normalNightTransitMobile: 'normal.night.transit.mobile',
-				reducedDay: 'reduced.day',
-				reducedNight: 'reduced.night',
+				exploreDay: 'explore.day',
+				liteDay: 'lite.day',
+				logisticsDay: 'logistics.day',
+				topoDay: 'topo.day',
+				logisticsNight: 'logistics.night',
+				exploreNight: 'explore.night',
+				topoNight: 'topo.night',
+				liteNight: 'lite.night',
+				exploreSatelliteDay: 'explore.satellite.day',
+				liteSatelliteDay: 'lite.satellite.day',
+				logisticsSatelliteDay: 'logistics.satellite.day',
 				basicMap: {
 					options: {
 						type: 'basetile'
@@ -6763,12 +6688,12 @@ function asArray(value) {
 				attribution: 'Kaartgegevens &copy; <a href="https://www.kadaster.nl">Kadaster</a>'
 			},
 			variants: {
-				'standaard': 'standaard',
-				'pastel': 'pastel',
-				'grijs': 'grijs',
-				'water': 'water',
-				'luchtfoto': {
-					'url': 'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg',
+				standaard: 'standaard',
+				pastel: 'pastel',
+				grijs: 'grijs',
+				water: 'water',
+				luchtfoto: {
+					url: 'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg',
 				}
 			}
 		},
@@ -6820,7 +6745,7 @@ function asArray(value) {
 				},
 				ModisTerraChlorophyll: {
 					options: {
-						variant: 'MODIS_Terra_Chlorophyll_A',
+						variant: 'MODIS_Terra_L2_Chlorophyll_A',
 						format: 'png',
 						maxZoom: 7,
 						opacity: 0.75
@@ -6830,20 +6755,29 @@ function asArray(value) {
 		},
 		NLS: {
 			// NLS maps are copyright National library of Scotland.
-			// http://maps.nls.uk/projects/api/index.html
+			// http://maps.nls.uk/projects/subscription-api
 			// Please contact NLS for anything other than non-commercial low volume usage
 			//
-			// Map sources: Ordnance Survey 1:1m to 1:63K, 1920s-1940s
+			// Map sources: Ordnance Survey 1:1m to 1:63K, 1880s-1961
 			//   z0-9  - 1:1m
 			//  z10-11 - quarter inch (1:253440)
 			//  z12-18 - one inch (1:63360)
-			url: 'https://nls-{s}.tileserver.com/nls/{z}/{x}/{y}.jpg',
+			url: 'https://api.maptiler.com/tiles/{variant}/{z}/{x}/{y}.jpg?key={apikey}',
 			options: {
-				attribution: '<a href="http://geo.nls.uk/maps/">National Library of Scotland Historic Maps</a>',
+				attribution: '<a href="http://maps.nls.uk/projects/subscription-api">National Library of Scotland Historic Maps</a>',
 				bounds: [[49.6, -12], [61.7, 3]],
 				minZoom: 1,
 				maxZoom: 18,
-				subdomains: '0123',
+				apikey: '<insert your api key here>'
+			},
+			variants: {
+				osgb63k1885: 'uk-osgb63k1885',
+				osgb1888: 'uk-osgb1888',
+				osgb10k1888: 'uk-osgb10k1888',
+				osgb1919: 'uk-osgb1919',
+				osgb25k1937: 'uk-osgb25k1937',
+				osgb63k1955: 'uk-osgb63k1955',
+				oslondon1k1893: 'uk-oslondon1k1893'
 			}
 		},
 		JusticeMap: {
@@ -6871,15 +6805,12 @@ function asArray(value) {
 			}
 		},
 		GeoportailFrance: {
-			url: 'https://wxs.ign.fr/{apikey}/geoportail/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&STYLE={style}&TILEMATRIXSET=PM&FORMAT={format}&LAYER={variant}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+			url: 'https://data.geopf.fr/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&STYLE={style}&TILEMATRIXSET=PM&FORMAT={format}&LAYER={variant}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
 			options: {
 				attribution: '<a target="_blank" href="https://www.geoportail.gouv.fr/">Geoportail France</a>',
 				bounds: [[-75, -180], [81, 180]],
 				minZoom: 2,
 				maxZoom: 18,
-				// Get your own geoportail apikey here : http://professionnels.ign.fr/ign/contrats/
-				// NB : 'choisirgeoportail' is a demonstration key that comes with no guarantee
-				apikey: 'choisirgeoportail',
 				format: 'image/png',
 				style: 'normal',
 				variant: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2'
@@ -6974,9 +6905,9 @@ function asArray(value) {
 			}
 		},
 		AzureMaps: {
-			url: 
-				'https://atlas.microsoft.com/map/tile?api-version={apiVersion}'+
-				'&tilesetId={variant}&x={x}&y={y}&zoom={z}&language={language}'+
+			url:
+				'https://atlas.microsoft.com/map/tile?api-version={apiVersion}' +
+				'&tilesetId={variant}&x={x}&y={y}&zoom={z}&language={language}' +
 				'&subscription-key={subscriptionKey}',
 			options: {
 				attribution: 'See https://docs.microsoft.com/en-us/rest/api/maps/render-v2/get-map-tile for details.',
@@ -6992,9 +6923,9 @@ function asArray(value) {
 				MicrosoftBaseHybridRoad: 'microsoft.base.hybrid.road',
 				MicrosoftTerraMain: 'microsoft.terra.main',
 				MicrosoftWeatherInfraredMain: {
-					url: 
-					'https://atlas.microsoft.com/map/tile?api-version={apiVersion}'+
-					'&tilesetId={variant}&x={x}&y={y}&zoom={z}'+
+					url:
+					'https://atlas.microsoft.com/map/tile?api-version={apiVersion}' +
+					'&tilesetId={variant}&x={x}&y={y}&zoom={z}' +
 					'&timeStamp={timeStamp}&language={language}' +
 					'&subscription-key={subscriptionKey}',
 					options: {
@@ -7004,9 +6935,9 @@ function asArray(value) {
 					},
 				},
 				MicrosoftWeatherRadarMain: {
-					url: 
-					'https://atlas.microsoft.com/map/tile?api-version={apiVersion}'+
-					'&tilesetId={variant}&x={x}&y={y}&zoom={z}'+
+					url:
+					'https://atlas.microsoft.com/map/tile?api-version={apiVersion}' +
+					'&tilesetId={variant}&x={x}&y={y}&zoom={z}' +
 					'&timeStamp={timeStamp}&language={language}' +
 					'&subscription-key={subscriptionKey}',
 					options: {
@@ -7035,10 +6966,22 @@ function asArray(value) {
 					}
 				}
 			}
+		},
+		TopPlusOpen: {
+			url: 'http://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/{variant}/default/WEBMERCATOR/{z}/{y}/{x}.png',
+			options: {
+				maxZoom: 18,
+				attribution: 'Map data: &copy; <a href="http://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>',
+				variant: 'web',
+			},
+			variants: {
+				Color: 'web',
+				Grey: 'web_grau'
+			}
 		}
 	};
 
-	L.tileLayer.provider = function (provider, options) {
+	L.tileLayer.provider = function(provider, options) {
 		return new L.TileLayer.Provider(provider, options);
 	};
 
@@ -8272,7 +8215,7 @@ display: none;
 <h1 class="title toc-ignore">Taxon level buffered area and conservation
 gap analysis summary</h1>
 <h4 class="author">Daniel P. Carver, Colin K. Khoury, Sarah L. Gora</h4>
-<h4 class="date">Report generated on 2026-05-22</h4>
+<h4 class="date">Report generated on 2026-12-18</h4>
 
 </div>
 
@@ -8291,8 +8234,12 @@ based on whether it was an existing <em>ex situ</em> germplasm sample
 from a genebank, botanic garden, or other repository (labeled G, as most
 records were from genebanks), or a reference observation/voucher
 specimen (labeled H, as most of these records were from herbaria).</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-68832cc38fbe9db5847d" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-68832cc38fbe9db5847d">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[4],[0],[0],[4],[4],[1],[null],[null],[null]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Occurrences<\/th>\n      <th>Occurrences with Lat/Long<\/th>\n      <th>Germplasm Records(G)<\/th>\n      <th>Germplasm Records(G) with Lat/Long<\/th>\n      <th>Reference Records(H)<\/th>\n      <th>Reference Records(H) with Lat/Long<\/th>\n      <th>Unique Data Sources<\/th>\n      <th>Presence Occurrences<\/th>\n      <th>Background Occurrences<\/th>\n      <th>Total Occurrences Used for Buffer<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,5,6,7]},{"name":"Taxon","targets":0},{"name":"Occurrences","targets":1},{"name":"Occurrences with Lat/Long","targets":2},{"name":"Germplasm Records(G)","targets":3},{"name":"Germplasm Records(G) with Lat/Long","targets":4},{"name":"Reference Records(H)","targets":5},{"name":"Reference Records(H) with Lat/Long","targets":6},{"name":"Unique Data Sources","targets":7},{"name":"Presence Occurrences","targets":8},{"name":"Background Occurrences","targets":9},{"name":"Total Occurrences Used for Buffer","targets":10}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-1fcf37200c31d1361e95" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1fcf37200c31d1361e95">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[4],[0],[0],[4],[4],[1],[null],[null],[null]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Occurrences<\/th>\n      <th>Occurrences with Lat/Long<\/th>\n      <th>Germplasm Records(G)<\/th>\n      <th>Germplasm Records(G) with Lat/Long<\/th>\n      <th>Reference Records(H)<\/th>\n      <th>Reference Records(H) with Lat/Long<\/th>\n      <th>Unique Data Sources<\/th>\n      <th>Presence Occurrences<\/th>\n      <th>Background Occurrences<\/th>\n      <th>Total Occurrences Used for Buffer<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,5,6,7]},{"name":"Taxon","targets":0},{"name":"Occurrences","targets":1},{"name":"Occurrences with Lat/Long","targets":2},{"name":"Germplasm Records(G)","targets":3},{"name":"Germplasm Records(G) with Lat/Long","targets":4},{"name":"Reference Records(H)","targets":5},{"name":"Reference Records(H) with Lat/Long","targets":6},{"name":"Unique Data Sources","targets":7},{"name":"Presence Occurrences","targets":8},{"name":"Background Occurrences","targets":9},{"name":"Total Occurrences Used for Buffer","targets":10}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div id="geographic-filter" class="section level2">
+<h2>Geographic filter</h2>
+<p>No state or province filter was applied to this taxon.</p>
 <p><br></p>
 <p><br></p>
 </div>
@@ -8301,8 +8248,8 @@ specimen (labeled H, as most of these records were from herbaria).</p>
 <p>The map below shows the a 50km buffer area sounding all available
 points. This area was masked to the ecoregions in which a given
 occurrence data has been observed.</p>
-<div id="htmlwidget-d826a6994f99a39b815c" style="width:100%;height:480px;" class="leaflet html-widget"></div>
-<script type="application/json" data-for="htmlwidget-d826a6994f99a39b815c">{"x":{"options":{"minZoom":3,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[19.475,19.498,19.513],[-104.975,-105.044,-105.037],1,null,"Occurrences",{"interactive":true,"className":"","stroke":1,"color":["#1184D4","#1184D4","#1184D4"],"weight":5,"opacity":1,"fill":true,"fillColor":["#1184D4","#1184D4","#1184D4"],"fillOpacity":0.2},{"showCoverageOnHover":true,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false},null,["<b>Vitis rubriflora<\/b><br/>H (Personal Communication with Jun Wen)","<b>Vitis rubriflora<\/b><br/>H (Personal Communication with Jun Wen)","<b>Vitis rubriflora<\/b><br/>H (Personal Communication with Jun Wen)"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[],[],1,null,"Occurrences",{"interactive":true,"className":"","stroke":1,"color":[],"weight":5,"opacity":1,"fill":true,"fillColor":[],"fillOpacity":0.2},{"showCoverageOnHover":true,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false},null,[],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1184D4","#6300F0"],"labels":["H (for herbaria) observations","G (for genebank) samples"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Observation Type","extra":null,"layerId":null,"className":"info legend","group":"Occurrences"}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc","#45B320"],"labels":["Native Area","Buffered Area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Buffered Habitat","extra":null,"layerId":null,"className":"info legend","group":"Buffered Area"}]},{"method":"addLayersControl","args":[[],["Buffered Area","Occurrences"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]}],"limits":{"lat":[19.1751484312371,19.96666666666667],"lng":[-105.3583333333333,-104.5011310358463]}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-e5d13d48008bbeb557ef" style="width:100%;height:480px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-e5d13d48008bbeb557ef">{"x":{"options":{"minZoom":3,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[19.475,19.498,19.513],[-104.975,-105.044,-105.037],1,null,"Occurrences",{"interactive":true,"className":"","stroke":1,"color":["#1184D4","#1184D4","#1184D4"],"weight":5,"opacity":1,"fill":true,"fillColor":["#1184D4","#1184D4","#1184D4"],"fillOpacity":0.2},{"showCoverageOnHover":true,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false},null,["<b><i>Vitis rubriflora<\/i><\/b><br/><b>Recorded as:<\/b> Vitis rubriflora<br/><b>Record type:<\/b> Reference observation or specimen (H)<br/><b>State:<\/b> Jalisco<br/><b>Locality:<\/b> No recent decrease (pressures outside of the reserve)<br/><b>Collector or observer:<\/b> Jun Wen<br/><b>Database:<\/b> Personal Communication with Jun Wen","<b><i>Vitis rubriflora<\/i><\/b><br/><b>Recorded as:<\/b> Vitis rubriflora<br/><b>Record type:<\/b> Reference observation or specimen (H)<br/><b>State:<\/b> Jalisco<br/><b>Locality:<\/b> No recent decrease (pressures outside of the reserve)<br/><b>Collector or observer:<\/b> Jun Wen<br/><b>Database:<\/b> Personal Communication with Jun Wen","<b><i>Vitis rubriflora<\/i><\/b><br/><b>Recorded as:<\/b> Vitis rubriflora<br/><b>Record type:<\/b> Reference observation or specimen (H)<br/><b>State:<\/b> Jalisco<br/><b>Locality:<\/b> No recent decrease (pressures outside of the reserve)<br/><b>Collector or observer:<\/b> Jun Wen<br/><b>Database:<\/b> Personal Communication with Jun Wen"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[],[],1,null,"Occurrences",{"interactive":true,"className":"","stroke":1,"color":[],"weight":5,"opacity":1,"fill":true,"fillColor":[],"fillOpacity":0.2},{"showCoverageOnHover":true,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false},null,[],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1184D4","#6300F0"],"labels":["H (for herbaria) observations","G (for genebank) samples"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Observation Type","extra":null,"layerId":null,"className":"info legend","group":"Occurrences"}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc","#45B320"],"labels":["Native Area","Buffered Area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Buffered Habitat","extra":null,"layerId":null,"className":"info legend","group":"Buffered Area"}]},{"method":"addLayersControl","args":[[],["Buffered Area","Occurrences"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]}],"limits":{"lat":[19.1751484312371,19.96666666666667],"lng":[-105.3583333333333,-104.5011310358463]}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <p><br> <br></p>
 </div>
@@ -8331,8 +8278,8 @@ categorize species, with urgent priority (UP) for further conservation
 action assigned when FCS ex situ &lt; 25, high priority (HP) where 25 ≤
 FCS ex situ &lt; 50, medium priority (MP) where 50 ≤ FCS ex situ &lt;
 75, and low priority (LP) for taxa whose FCS ex situ ≥75.</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-1fe05fdf1c5024c4b441" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-1fe05fdf1c5024c4b441">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[0],[0],[4],[4],["0"],["0"],["0"],["0"],["UP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Total with coordinates<\/th>\n      <th>Total G records<\/th>\n      <th>Total G with coordinates<\/th>\n      <th>Total H records<\/th>\n      <th>Total H with coordinates<\/th>\n      <th>SRS ex situ<\/th>\n      <th>GRS ex situ<\/th>\n      <th>ERS ex situ<\/th>\n      <th>FCS ex situ<\/th>\n      <th>FCS ex situ priority category<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,5]},{"name":"Taxon","targets":0},{"name":"Total with coordinates","targets":1},{"name":"Total G records","targets":2},{"name":"Total G with coordinates","targets":3},{"name":"Total H records","targets":4},{"name":"Total H with coordinates","targets":5},{"name":"SRS ex situ","targets":6},{"name":"GRS ex situ","targets":7},{"name":"ERS ex situ","targets":8},{"name":"FCS ex situ","targets":9},{"name":"FCS ex situ priority category","targets":10}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-3ff1abccaa9f906efce7" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-3ff1abccaa9f906efce7">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[0],[0],[4],[4],["0"],["0"],["0"],["0"],["UP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Total with coordinates<\/th>\n      <th>Total G records<\/th>\n      <th>Total G with coordinates<\/th>\n      <th>Total H records<\/th>\n      <th>Total H with coordinates<\/th>\n      <th>SRS ex situ<\/th>\n      <th>GRS ex situ<\/th>\n      <th>ERS ex situ<\/th>\n      <th>FCS ex situ<\/th>\n      <th>FCS ex situ priority category<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,5]},{"name":"Taxon","targets":0},{"name":"Total with coordinates","targets":1},{"name":"Total G records","targets":2},{"name":"Total G with coordinates","targets":3},{"name":"Total H records","targets":4},{"name":"Total H with coordinates","targets":5},{"name":"SRS ex situ","targets":6},{"name":"GRS ex situ","targets":7},{"name":"ERS ex situ","targets":8},{"name":"FCS ex situ","targets":9},{"name":"FCS ex situ priority category","targets":10}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <div id="map-of-ex-situ-conservation-gap-analysis-measures" class="section level2">
 <h2>Map of <em>ex situ</em> conservation gap analysis measures</h2>
@@ -8350,8 +8297,8 @@ help locate these areas.</p>
 <p>Displayed maps, projected at 2.5 arc minutes resolution here, may not
 precisely reflect conservation gap analysis scores, which were based on
 maps at 30 arc seconds resolution.</p>
-<div id="htmlwidget-8a3f01876e9c09fdf2f3" style="width:100%;height:480px;" class="leaflet html-widget"></div>
-<script type="application/json" data-for="htmlwidget-8a3f01876e9c09fdf2f3">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"All ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#60616050","weight":2,"opacity":0.5,"fill":true,"fillColor":"#60616050","fillOpacity":0.2,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc","#45B320"],"labels":["Native Area","Buffered Area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Buffered Habitat","extra":null,"layerId":null,"className":"info legend","group":"Buffered Area"}]},{"method":"addControl","args":["<div style='\n        background: white; \n        padding: 6px 8px; \n        border-radius: 5px; \n        box-shadow: 0 1px 5px rgba(0,0,0,0.4); \n        font-family: sans-serif;\n      '>\n        <strong>GRS Score: 0<\/strong> <br> No Map Elements\n      <\/div>","bottomleft",null,"info legend"]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADdklEQVR4nO2dSZLbMAxFv7pyMt/EF0vfxFdTNmHCpjVwAvBB41V54apuicIjAIqeth0cfG+PH0N57q/NaiyW/NI6URnw4BgRIRH8fqYJmSnhU8sVAHzNOEjImEd3hkRZkqFZiKSIT88OoEFIZIQOt0JChC6XTT1k6HOYISHCjrcMCRm2/BPyvT12SxmsKyztmHxZnNQLKS6ak/UrZBxzFBeNWE3ZOlkNy0m6pTMzZApDH7mKg8b4qDLEelJYnx/IhDDMTsA2KM/9tVnHYSuvnmGWABwT5CgW0uOiKlk5LBMj5+N6SAmjFGnehDCUihwWKVpxOcyQkGI3htOSFVJsxnDZQ9ikMCAt5W3Zqz2AVqwmidYS+HaVFVlyjsQucNWyN6RcM1NK9X3IJ0upCfgsKbc9ROrEIzz315bGIT1Req53ZEzNQgAOKTlSUrRlAJ1CgLWlWIhIUO9ltTBrgljKAAaEMDb5USnWMoCBkpVgK11AX5Bar0NqQg6XLMZMaYVFBjAhQxJsmVITNIYSVTJNCOBLClNW5ExdZbGVr7Ogs8oAFlr2njGStRbvQplashJspQv4P8trxmaZ6SJCAE4ptVgKEStZbP2kBcvJJNpDQko74k3dsxQtcvkqqyyvUiyyZPllLzuldDUhXrNEkqMMVM0Qj1KkylZ53PRcvWSFlOvjqX2jXE7+JoVVuHrTRcu1it2p1+BNymiwa44fQsiIZS8ZIYSI5/7aQggZIYSEtGAIIWSYCmH4oD4bJjeGwTtmWyfBNSGEDHMhK9+t9/RI062TnNXElCJqr49GSGIFMWdZUXNtdEISXsXclai76zLvIcFPQshEahr43d/QCvF2B1873rsv2aQVkrPKFovrpn4GY7MfbeT5cVxkSA5bpswejzshAJ+UK1qyA4jd3m6kPlTqMkOs+4hkhkaGCDAyYdytshLWWZJo+ezi3TEAx0IAHimj5EJc9pCEp9VWLa6FAOtJcV2ySno+g25d9srxLCUE6Pt+XevfLMmfuy9ZJeUFztgSl+LovMsJAfoCzNKLlhQCtAdYu2ydjW9ZIcCcF420WVoIK1cTJYSQEUKUcfsmhxWp6Wkh5Abt5XC8HvKXchv9SkTPlnut2OW2TiTIA9+zF9aSZSFkErN+ZTp6yCTOgt7ag0LIRHo2Nt/Y4yHy+L099p7/+wMMek1IAGpMuwAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"ERS ex situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#9E0142"],"labels":["Jalisco Dry Forests"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"ERS ex situ"}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"Missing ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#f0a01f","weight":0.5,"opacity":0.5,"fill":true,"fillColor":"#f0a01f","fillOpacity":0,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLayersControl","args":[[],["Buffered Area","GRS ex situ","ERS ex situ","Missing ecoregions","All ecoregions"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]},{"method":"hideGroup","args":["ERS ex situ"]}],"limits":{"lat":[17.93,21.7],"lng":[-106.66,-102.13]}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-3d8d3a6fea925220631e" style="width:100%;height:480px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-3d8d3a6fea925220631e">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"All ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#60616050","weight":2,"opacity":0.5,"fill":true,"fillColor":"#60616050","fillOpacity":0.2,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc","#45B320"],"labels":["Native Area","Buffered Area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"unknown","title":"Buffered Habitat","extra":null,"layerId":null,"className":"info legend","group":"Buffered Area"}]},{"method":"addControl","args":["<div style='\n        background: white; \n        padding: 6px 8px; \n        border-radius: 5px; \n        box-shadow: 0 1px 5px rgba(0,0,0,0.4); \n        font-family: sans-serif;\n      '>\n        <strong>GRS Score: 0<\/strong> <br> No Map Elements\n      <\/div>","bottomleft",null,"info legend"]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADdklEQVR4nO2dSZLbMAxFv7pyMt/EF0vfxFdTNmHCpjVwAvBB41V54apuicIjAIqeth0cfG+PH0N57q/NaiyW/NI6URnw4BgRIRH8fqYJmSnhU8sVAHzNOEjImEd3hkRZkqFZiKSIT88OoEFIZIQOt0JChC6XTT1k6HOYISHCjrcMCRm2/BPyvT12SxmsKyztmHxZnNQLKS6ak/UrZBxzFBeNWE3ZOlkNy0m6pTMzZApDH7mKg8b4qDLEelJYnx/IhDDMTsA2KM/9tVnHYSuvnmGWABwT5CgW0uOiKlk5LBMj5+N6SAmjFGnehDCUihwWKVpxOcyQkGI3htOSFVJsxnDZQ9ikMCAt5W3Zqz2AVqwmidYS+HaVFVlyjsQucNWyN6RcM1NK9X3IJ0upCfgsKbc9ROrEIzz315bGIT1Req53ZEzNQgAOKTlSUrRlAJ1CgLWlWIhIUO9ltTBrgljKAAaEMDb5USnWMoCBkpVgK11AX5Bar0NqQg6XLMZMaYVFBjAhQxJsmVITNIYSVTJNCOBLClNW5ExdZbGVr7Ogs8oAFlr2njGStRbvQplashJspQv4P8trxmaZ6SJCAE4ptVgKEStZbP2kBcvJJNpDQko74k3dsxQtcvkqqyyvUiyyZPllLzuldDUhXrNEkqMMVM0Qj1KkylZ53PRcvWSFlOvjqX2jXE7+JoVVuHrTRcu1it2p1+BNymiwa44fQsiIZS8ZIYSI5/7aQggZIYSEtGAIIWSYCmH4oD4bJjeGwTtmWyfBNSGEDHMhK9+t9/RI062TnNXElCJqr49GSGIFMWdZUXNtdEISXsXclai76zLvIcFPQshEahr43d/QCvF2B1873rsv2aQVkrPKFovrpn4GY7MfbeT5cVxkSA5bpswejzshAJ+UK1qyA4jd3m6kPlTqMkOs+4hkhkaGCDAyYdytshLWWZJo+ezi3TEAx0IAHimj5EJc9pCEp9VWLa6FAOtJcV2ySno+g25d9srxLCUE6Pt+XevfLMmfuy9ZJeUFztgSl+LovMsJAfoCzNKLlhQCtAdYu2ydjW9ZIcCcF420WVoIK1cTJYSQEUKUcfsmhxWp6Wkh5Abt5XC8HvKXchv9SkTPlnut2OW2TiTIA9+zF9aSZSFkErN+ZTp6yCTOgt7ag0LIRHo2Nt/Y4yHy+L099p7/+wMMek1IAGpMuwAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"ERS ex situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#9E0142"],"labels":["Jalisco Dry Forests"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"ERS ex situ"}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"Missing ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#f0a01f","weight":0.5,"opacity":0.5,"fill":true,"fillColor":"#f0a01f","fillOpacity":0,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLayersControl","args":[[],["Buffered Area","GRS ex situ","ERS ex situ","Missing ecoregions","All ecoregions"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]},{"method":"hideGroup","args":["ERS ex situ"]}],"limits":{"lat":[17.93,21.7],"lng":[-106.66,-102.13]}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <div id="ex-situ-conservation-ecoregions-table" class="section level3">
 <h3><em>Ex situ</em> conservation ecoregions table</h3>
@@ -8360,8 +8307,8 @@ buffer area of the taxon. The column ERS ex situ gap ecoregion denotes
 (true) if an ecoregion overlaps with the 50 km buffer area but is
 farther than 50 km from any <em>ex situ</em> conservation occurrence,
 and is thus considered a gap in <em>ex situ</em> conservation.</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-4d2e2f68c946a8979ddd" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4d2e2f68c946a8979ddd">{"x":{"filter":"none","vertical":false,"data":[[true],[10405],["Jalisco Dry Forests"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>ERS ex situ gap ecoregion<\/th>\n      <th>Unique ID<\/th>\n      <th>Ecoregion ame<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":1},{"name":"ERS ex situ gap ecoregion","targets":0},{"name":"Unique ID","targets":1},{"name":"Ecoregion ame","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-9825e1f160c3c2264357" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-9825e1f160c3c2264357">{"x":{"filter":"none","vertical":false,"data":[[true],[10405],["Jalisco Dry Forests"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>ERS ex situ gap ecoregion<\/th>\n      <th>Unique ID<\/th>\n      <th>Ecoregion ame<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":1},{"name":"ERS ex situ gap ecoregion","targets":0},{"name":"Unique ID","targets":1},{"name":"Ecoregion ame","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <p><br> <br></p>
 </div>
 </div>
@@ -8387,8 +8334,8 @@ categorize taxa, with urgent priority (UP) for further conservation
 action assigned when FCS in situ &lt; 25, high priority (HP) where 25 ≤
 FCS in situ &lt; 50, medium priority (MP) where 50 ≤ FCS in situ &lt;
 75, and low priority (LP) for taxa whose FCS in situ ≥75.</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-b2db1d1b2f1db1380c35" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-b2db1d1b2f1db1380c35">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[4],["100."],["13.0"],["100."],["71.0"],["MP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Total occurrences<\/th>\n      <th>Total occurrences in protected areas<\/th>\n      <th>SRS in situ<\/th>\n      <th>GRS in situ<\/th>\n      <th>ERS in situ<\/th>\n      <th>FCS in situ<\/th>\n      <th>FCS in situ priority category<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2]},{"name":"Taxon","targets":0},{"name":"Total occurrences","targets":1},{"name":"Total occurrences in protected areas","targets":2},{"name":"SRS in situ","targets":3},{"name":"GRS in situ","targets":4},{"name":"ERS in situ","targets":5},{"name":"FCS in situ","targets":6},{"name":"FCS in situ priority category","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-740b526a332ef298fb84" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-740b526a332ef298fb84">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[4],[4],["100."],["13.0"],["100."],["71.0"],["MP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Total occurrences<\/th>\n      <th>Total occurrences in protected areas<\/th>\n      <th>SRS in situ<\/th>\n      <th>GRS in situ<\/th>\n      <th>ERS in situ<\/th>\n      <th>FCS in situ<\/th>\n      <th>FCS in situ priority category<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2]},{"name":"Taxon","targets":0},{"name":"Total occurrences","targets":1},{"name":"Total occurrences in protected areas","targets":2},{"name":"SRS in situ","targets":3},{"name":"GRS in situ","targets":4},{"name":"ERS in situ","targets":5},{"name":"FCS in situ","targets":6},{"name":"FCS in situ priority category","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <p><br> <br></p>
 <div id="map-of-in-situ-conservation-gap-analysis-measures" class="section level2">
 <h2>Map of <em>in situ</em> conservation gap analysis measures</h2>
@@ -8406,8 +8353,8 @@ areas.</p>
 <p>Displayed maps, projected at 2.5 arc minutes resolution here, may not
 precisely reflect conservation gap analysis scores, which were based on
 maps at 30 arc seconds resolution.</p>
-<div id="htmlwidget-1f7141167e28cd073532" style="width:100%;height:480px;" class="leaflet html-widget"></div>
-<script type="application/json" data-for="htmlwidget-1f7141167e28cd073532">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"All ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#60616050","weight":2,"opacity":0.5,"fill":true,"fillColor":"#60616050","fillOpacity":0.2,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADjklEQVR4nO2dQY7bMAxFmaAHCuB179J1c57cpZcwkBuli4EyGseWZYsiPym+5bSwZH5+krbj5PJ6vQiB5zw/ln+7TdNdYy+a/JJaaC3gJUYUg6iTIEeDH3zDJginCKO6g4joynGQEIOP0w6JstSHw4L0FGJ0dxAdECQcIcOuICGELMWmHmLIs+qQEEKPD4eEGF9oxeHtEG0hECesFBPJvV3zhYMvlvF4zvNDKkZXVDG09lVaV2JPLLdOAj4u6XkIqlMk6/deDCT2Eg4B4y0I4pRDJOvc2zTdteNwWT7CRS1dCe0S1nt9cyVLM2HEewi6O4hwSysXb0EsiKGJVCKYKlma7hC7UpdYxAtxpQ5Ib1Fi7K2kFBfOPX04xPsU0wPOJF4tWSHKcbhu0X+UrOUirQtw0yNZuM+zZY/mmnoKXsrI1mCiJV1REISbbWusPdHT2gs35hyyBYoorQlcJQiiS9bQFoUjTm4c4oXilFWDdlauUZupSNNVotkhiOWsJtCIiUTEVLIQRSnRQwyuGIi99CnNc54fvROlx/FdN3WLLxe5FoQIt1cQre8N7qXPHuT7q9nr3h0KDnfkt4Dyv7vtIUvOJE0KvOSn4JuvQ3LQnXKE3sHPY5WvxdpDUG9GnkEyufK1ujR1T8JI437KakGjBIcgYIQgYLBOWTVYnMSknuPfpuku7hCLzZ47iUrHU7kwvE3T3aJTSpQuHo+cq3jJyrEmSmuwa44fgoARUxYYIQgQKlNWDb///PurvQctooeAkAYGOIeM7A4iZYckwinADtnDq4PSJ/nDIWCYc4h31AXx7I4zT07VBRnhce+R84PoITkeHLMlQM25wQmSsCrMnhv2zku9ZAU/CUGYaf3eRlhBvDb6va/ogBUkx9okthV00019CwvNfpk8tXs245AcS045gzlBiLBFaXEH0UDvh3BTkxRnyqtJh2j3kZ4ONecQbTFqaNmjOUEQWHv7qUWE3HHmxl4iGy45QrdX2qRAnrJaMSmIZ0yWrETLq84tx+BkuR/TgiRa77Ai/eKCC0ESLb/3oSHK2t5c9ZCWZo8yKLgShOj8rXpph2zt0e2F4RFRtBt7jjuHWKCULMMLguQOosEFQZmscoYWRJqavhaC7CA9Dg8tSB7s5bhcGp/PjNa1/9/VlXovtr79bflvW5j+sLVVuH6jauiSxUmpvB05TgjCyDL4ZwaCEISZ1o+9/gfOZxzlbBE/ZgAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"SRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAAA+CAYAAABzwahEAAABi0lEQVRoge2bSxaDIAxFY0+3516cdBVO3IsLtIMWD1WxEhKSGO60P15eSAALwJfXMC+vYV7ACQ/pAUjhVnh3lN7j1HcSg6mJX8cBPoVt+4IH13/wUt1XV1Ni7+r8bo5vhXpwf4eXtG80GudYrAVP7AetCd2C7tFnwi30ftRa3brbAAjhdxANgEh1rHBt6c8yx1NoEl88kJwAjFO/HnxIB8H3QQQFuakfu//vffhRpRFzXLo7kEaTSwyH62wFhjoI1OJZK6tm8axzXLplnVFlYJTOUwXTbR83J5wqe8wJB6ARX634cPT4kvlu0nEKqrcbLb3dvOPYQFYVLr0xiTHvODbVzc7x0hWc2Fq6JAAUy1aTwgOtjyMQEy69ZXXrOPppqSQU2WLGcVNnbleQOltX5XhKIMc/LsQdP6JGFqhyPFCj1al0PMDpvErHAfi3sCodxzx5zf0NtY5zo9LxwFXnb+c4Z3VXLRyAT7zqVI+huEERf4d6x7kw43iA6u6MOeGB0itjZoUH4gDkCH8DevG01srUuN0AAAAASUVORK5CYII=",[[19.77318593950444,-105.3069011954841],[19.2722769992866,-104.7754357710421]],null,"SRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc95","#7fcdbb","#41b6c4","#1d91c0","#225ea8","#0c2c84"],"labels":["0","","","","","1"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":"SRS in situ","extra":null,"layerId":null,"className":"info legend","group":"SRS in situ"}]},{"method":"addLegend","args":[{"colors":["#7570b3"],"labels":["Protected Areas"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"SRS in situ"}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAAEXUlEQVR4nO2dwXHjMAxFocw2kS48ozZcQSZN7GWvca6+uIlMKtg2NOMuUob34GHCpSmKIkHgQ+I7Jo7E8PODAEnJw+12IwSu03QKf3YYx4efbZ1fUjeKdXiKPYpB1EiQtZ3f+YFNEE4R9uoOIqInjot0MfgodkgPS21YLUhLIfbuDqIVgnRHyLAoSBdCluSk3sWQJ+qQLoQeDw7pYtzR6odvh2gLgZhhuT6RbNuTf+POnbA/rtN0kuqjJ1QxtNqVuq9Em1iWTjp8DG4/BNUpkvF7qQ8k2tIdAsa3IIhZDpGscw/jeNLuhyHcwkUNXQ7tENb6/uZCluaAEZ9D0N1BhBtaufgWxIIYmkgNBFMhS9MdYpX60gc+P77ePj++3iQag06v1AFpLcpi2uvc8fL6/N6yIbloha2UEJxtenCIu3gYqnrYmofTNdGQtfXUsgVcS/QPIcvnz++/D7/UDl0tBgv3vFDTxuSpE7/zUULWdZpOh3H8bzTWdABa/ZV0iAPRKSGlorQQpGaAZKe9oQAojnGgjPTakJolyPlyHIjuoqA5w0dbFI75reiwNbIo1smaQ1Joj8oYuSMVKbtyVC+dINYsOR2NOJCImNay5kRBXZhEy6x82J8xRBHA1Sst79Hi+iKrvVpOsfhwEasgKO7wQZ0riOJtY3voE1EMh/+P5wi0dByIwx2uHWF7xF4cQBR3kFRNU+IU1/GSp+Cr6xCfUqcgFpqtO39ucZR1DjmM4+l8OQ4lHYyWIkvOPf69mmRZTpgW1946TeeQl9fn95xRH34m528kwpxELRMCd+oEKWxp0FyQViN5q8KxZlk5xHYfa5AIXVL7+IdxPImHLO7JXsIp3BlX6nqihaHjfDkO3E7RJlU8rhFUPGT5cIqiFbq43xWm4hCrtC4Wr9MkP4e0YitZ12YEIbIvikqW5dMi7lsXZVMOsYxLGNQFaXH4zrJLVAVp+aC+VVEg0l6rnceJS6nVQ1YrEHchc1Ct1B2chySsCuFQF2TuIdMS0MQID0nkoB6yOCd2tH15x5r/T90hIRwLjtpOmRMgxynqDgk5X46D5QMStQfs4ATZO3Ahy1ESurRDlWPJCanQBeuQ3LCFIkIuS6/ogHUI0Y9LnDiha5DFKNldhBckhsVn5nPrEJNbuLEDEn7tgSbOWmDnkBTIaXGNO4hAVns5kXq/V05NUXIowqRDtM90tTyAbU6QXDE017Rq3p21uZAlQezpp5ozW82eoJIAbULn/rIXc4IQ4YnCiUlBiOzXG3OYq9R9Ulu/c4LF6gTNwjJsj1mHEOU/XOp2JWPpKtrbjEw7JCSWEufONxqv4IgNBtMOCamZ7FGcsilBiMq3gKUdMjcANhWySkEJV0QbdIgFUuFx94KgvU9r14IghSrHrgWRpp/LYmD3L5+RxO/ssJJPnTkuOY+c+/me9maQ+mqM3Hc45t6rC8IE13dU7TpkcZIKb2uu0wVhJOz8koSgC8JM7QNI/wBevbFTEoeZBAAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"GRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc80","#45b320","#7570b3"],"labels":["Background area","Buffered Area","Buffered Area within a protected area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"GRS in situ"}]},{"method":"addControl","args":["<div style='\n        background: white; \n        padding: 6px 8px; \n        border-radius: 5px; \n        box-shadow: 0 1px 5px rgba(0,0,0,0.4); \n        font-family: sans-serif;\n      '>\n        <strong>ERS Score: 100 <\/strong> <br> No Map Elements\n      <\/div>","bottomleft",null,"info legend"]},{"method":"addLayersControl","args":[[],["Buffered Area","SRS in situ","GRS in situ","ERS in situ","Missing ecoregions","All ecoregions"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]},{"method":"hideGroup","args":[["SRS in situ","ERS in situ","All ecoregions"]]}],"limits":{"lat":[17.93,21.7],"lng":[-106.66,-102.13]}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-a8a910fe6bd6eadcebd5" style="width:100%;height:480px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-a8a910fe6bd6eadcebd5">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldGrayCanvas",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolygons","args":[[[[{"lng":[-105.24,-104.96,-105.05,-104.93,-104.95,-105.07,-104.95,-105.28,-105.51,-105.44,-105.15,-105.15,-105.08,-105.1,-105.02,-105,-105.07,-104.86,-104.73,-104.79,-104.71,-104.65,-104.72,-104.63,-104.76,-104.72,-104.56,-104.45,-104.35,-104.38,-104.26,-104.33,-104.24,-104.1,-104.17,-104.08,-104.13,-104.07,-103.93,-103.99,-103.88,-103.87,-103.98,-104.05,-104.12,-104.33,-104.47,-104.33,-104.42,-104.32,-104.36,-104.04,-104.03,-103.9,-104.01,-103.86,-103.86,-103.8,-103.73,-103.72,-103.45,-103.59,-103.56,-103.47,-103.43,-103.22,-103.11,-103.04,-102.99,-103,-103.16,-103.18,-103.13,-103.22,-103.31,-103.36,-103.36,-103.43,-103.45,-103.35,-103.41,-103.32,-103.35,-103.24,-103.16,-103.28,-103.26,-103.42,-103.51,-103.3,-103.17,-103.13,-103.32,-103.37,-103.22,-102.95,-102.74,-102.65,-102.55,-102.53,-102.4,-102.13,-102.23,-102.22,-103.48,-103.72,-103.76,-104.34,-104.37,-104.8,-104.8,-104.88,-105.09,-105.11,-105.52,-105.7,-105.26,-105.29,-105.55,-105.25,-105.19,-105.21,-105.45,-105.21,-105.24],"lat":[21.6,21.34,21.27,21.01,20.85,20.73,20.66,20.45,20.45,20.28,20.14,20.22,20.19,20.02,20.1,20.05,19.85,19.63,19.73,19.82,19.9,19.88,19.78,19.72,19.63,19.55,19.56,19.68,19.63,19.54,19.54,19.46,19.5,19.39,19.19,19.2,19.12,19.09,19.27,19.49,19.33,19.44,19.59,19.53,19.69,19.65,19.74,19.86,20.03,20.05,20.17,20.27,20.19,20.19,19.98,19.92,19.78,19.9,19.83,19.39,19.48,19.65,19.78,19.82,19.65,19.81,19.81,19.72,19.8,19.69,19.7,19.63,19.63,19.51,19.46,19.53,19.46,19.5,19.42,19.3,19.2,19.17,18.99,19.09,19.05,18.89,18.71,18.75,18.69,18.58,18.66,18.54,18.55,18.41,18.42,18.25,18.33,18.16,18.27,18.16,18.14,18.24,18.13,17.93,18.32,18.59,18.74,19.02,19.11,19.21,19.3,19.27,19.45,19.56,20.01,20.41,20.58,20.75,20.79,21.06,21.27,21.49,21.63,21.68,21.6]},{"lng":[-104.15,-104.09,-104.2,-104.33,-104.21,-104.32,-104.15],"lat":[19.83,19.98,20.04,19.98,19.94,19.89,19.83]},{"lng":[-104.62,-104.7,-104.57,-104.62],"lat":[19.45,19.34,19.4,19.45]},{"lng":[-105.21,-105.18,-105.1,-105.21],"lat":[21.03,20.94,20.96,21.03]}],[{"lng":[-106.22,-106.22,-106.29,-106.22],"lat":[21.34,21.26,21.31,21.34]}],[{"lng":[-106.46,-106.34,-106.53,-106.46],"lat":[21.5,21.46,21.42,21.5]}],[{"lng":[-106.57,-106.53,-106.66,-106.66,-106.57],"lat":[21.7,21.51,21.64,21.7,21.7]}]]],null,"All ecoregions",{"interactive":true,"className":"","stroke":true,"color":"#60616050","weight":2,"opacity":0.5,"fill":true,"fillColor":"#60616050","fillOpacity":0.2,"smoothFactor":1,"noClip":false},"Jalisco Dry Forests",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADiUlEQVR4nO2dTZLiMAyFRdecizV34QrDiisMd2E7XCy96DLjCY7j2LL0ZOurYtM/saPnJykOgdOyLITA43V7rn92Pd8vGnPR5JfUQKmA55hRDKJOghwNvvMPNkE4RZjVHUREXxwHcTH4qHaIp6U+HBakpxCzu4PogCDuCBl2BXEhZMkWdRdDnqRDXAg9PhziYvygFYe3Q7SFQOywQkwk5/YVD+z8sI7H43V7SsXoC1UMrXnlxpWYE8vWicPHKdwPQXWKZP7ei4HEXNwhYLwFQexyiGSdez3fL9pxOK1v4aKmroB2Cus9vrmUpblgxGsIujuIcFMrF29BLIihidRCMJWyNN0hdqUuMcgo+JU6IL1F8ba3kFxcOOf04ZDRu5gecC7iZMpyUY7DtUX/kbLWg7QOwE2PxcJ9ni1zNFfUQ/DCimwNJtqiywqCsNmWInVHT2su3JhzyBYoorQu4CJBEF2SQlsUjjgN45BRyHZZJWivyhSlKxWpuwo0OwQxnZUEGnEhETGlLERRcvQQgysGYg99SvN43Z69F0qP4w9d1C0+XDS0IES4tYIoPTe4hz57EM+vZK57OxQc7oi3gOKfD1tD1tQsmhB4yXfBN1+HxKA75Qi9gx/HKh6LtYagbkbWILm44rG6FPWRhJFm+C6rBY0U7IKA4YKAwdpllWCxE5O6j3893y/iDrFY7LkXUe54KheG1/P9YtEpOXIXj0fOVTxlxVgTpTXYJcd3QcDwLgsMFwQIlS7LyeOCgBAaBhcEDFVBfFf4k2nuGKITLgE8ZYHhgoChLsjIV+s1NVJdkBkK+5HzU93LSjGCY7YEKDk3OEECVoXZc8PeeamnLOd/XBBmWj+3EVaQUQv93kd0wAoSY60T2wq66aK+hYViv148pXM245AYS06pwZwgRNiitLiDyHd7qylZFDXp1aRDtOtIT4eac4i2GCW0zNGcIAiknn5qESF2nLm2l8iGS47Q7ZE2KZC7rFZMCjIyJlNWoOVR55ZjcLKej2lBAq07rEjfuDCEIIGW7/vQECU1t6FqSEuxR2kUhhKEqH6rXtohW3Mc9sLwiCjahT1mOIdYILdYphcEyR1EkwuC0lnFTC2INCV1zQXZQbodnlqQONjrdjnXPte01qV/P9SVei+2Pv1t/bstTL/Z2ipc31E1dcriJJfejhzHBWFkHfyqhmBZFn91eP35+/tZ83/fJhUsJuePtuEAAAAASUVORK5CYII=",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"Buffered Area",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAADjklEQVR4nO2dQY7bMAxFmaAHCuB179J1c57cpZcwkBuli4EyGseWZYsiPym+5bSwZH5+krbj5PJ6vQiB5zw/ln+7TdNdYy+a/JJaaC3gJUYUg6iTIEeDH3zDJginCKO6g4joynGQEIOP0w6JstSHw4L0FGJ0dxAdECQcIcOuICGELMWmHmLIs+qQEEKPD4eEGF9oxeHtEG0hECesFBPJvV3zhYMvlvF4zvNDKkZXVDG09lVaV2JPLLdOAj4u6XkIqlMk6/deDCT2Eg4B4y0I4pRDJOvc2zTdteNwWT7CRS1dCe0S1nt9cyVLM2HEewi6O4hwSysXb0EsiKGJVCKYKlma7hC7UpdYxAtxpQ5Ib1Fi7K2kFBfOPX04xPsU0wPOJF4tWSHKcbhu0X+UrOUirQtw0yNZuM+zZY/mmnoKXsrI1mCiJV1REISbbWusPdHT2gs35hyyBYoorQlcJQiiS9bQFoUjTm4c4oXilFWDdlauUZupSNNVotkhiOWsJtCIiUTEVLIQRSnRQwyuGIi99CnNc54fvROlx/FdN3WLLxe5FoQIt1cQre8N7qXPHuT7q9nr3h0KDnfkt4Dyv7vtIUvOJE0KvOSn4JuvQ3LQnXKE3sHPY5WvxdpDUG9GnkEyufK1ujR1T8JI437KakGjBIcgYIQgYLBOWTVYnMSknuPfpuku7hCLzZ47iUrHU7kwvE3T3aJTSpQuHo+cq3jJyrEmSmuwa44fgoARUxYYIQgQKlNWDb///PurvQctooeAkAYGOIeM7A4iZYckwinADtnDq4PSJ/nDIWCYc4h31AXx7I4zT07VBRnhce+R84PoITkeHLMlQM25wQmSsCrMnhv2zku9ZAU/CUGYaf3eRlhBvDb6va/ogBUkx9okthV00019CwvNfpk8tXs245AcS045gzlBiLBFaXEH0UDvh3BTkxRnyqtJh2j3kZ4ONecQbTFqaNmjOUEQWHv7qUWE3HHmxl4iGy45QrdX2qRAnrJaMSmIZ0yWrETLq84tx+BkuR/TgiRa77Ai/eKCC0ESLb/3oSHK2t5c9ZCWZo8yKLgShOj8rXpph2zt0e2F4RFRtBt7jjuHWKCULMMLguQOosEFQZmscoYWRJqavhaC7CA9Dg8tSB7s5bhcGp/PjNa1/9/VlXovtr79bflvW5j+sLVVuH6jauiSxUmpvB05TgjCyDL4ZwaCEISZ1o+9/gfOZxzlbBE/ZgAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"SRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAAA+CAYAAABzwahEAAABi0lEQVRoge2bSxaDIAxFY0+3516cdBVO3IsLtIMWD1WxEhKSGO60P15eSAALwJfXMC+vYV7ACQ/pAUjhVnh3lN7j1HcSg6mJX8cBPoVt+4IH13/wUt1XV1Ni7+r8bo5vhXpwf4eXtG80GudYrAVP7AetCd2C7tFnwi30ftRa3brbAAjhdxANgEh1rHBt6c8yx1NoEl88kJwAjFO/HnxIB8H3QQQFuakfu//vffhRpRFzXLo7kEaTSwyH62wFhjoI1OJZK6tm8axzXLplnVFlYJTOUwXTbR83J5wqe8wJB6ARX634cPT4kvlu0nEKqrcbLb3dvOPYQFYVLr0xiTHvODbVzc7x0hWc2Fq6JAAUy1aTwgOtjyMQEy69ZXXrOPppqSQU2WLGcVNnbleQOltX5XhKIMc/LsQdP6JGFqhyPFCj1al0PMDpvErHAfi3sCodxzx5zf0NtY5zo9LxwFXnb+c4Z3VXLRyAT7zqVI+huEERf4d6x7kw43iA6u6MOeGB0itjZoUH4gDkCH8DevG01srUuN0AAAAASUVORK5CYII=",[[19.77318593950444,-105.3069011954841],[19.2722769992866,-104.7754357710421]],null,"SRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc95","#7fcdbb","#41b6c4","#1d91c0","#225ea8","#0c2c84"],"labels":["0","","","","","1"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":"SRS in situ","extra":null,"layerId":null,"className":"info legend","group":"SRS in situ"}]},{"method":"addLegend","args":[{"colors":["#7570b3"],"labels":["Protected Areas"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"SRS in situ"}]},{"method":"addRasterImage","args":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABiCAYAAACmu3ZJAAAEXUlEQVR4nO2dwXHjMAxFocw2kS48ozZcQSZN7GWvca6+uIlMKtg2NOMuUob34GHCpSmKIkHgQ+I7Jo7E8PODAEnJw+12IwSu03QKf3YYx4efbZ1fUjeKdXiKPYpB1EiQtZ3f+YFNEE4R9uoOIqInjot0MfgodkgPS21YLUhLIfbuDqIVgnRHyLAoSBdCluSk3sWQJ+qQLoQeDw7pYtzR6odvh2gLgZhhuT6RbNuTf+POnbA/rtN0kuqjJ1QxtNqVuq9Em1iWTjp8DG4/BNUpkvF7qQ8k2tIdAsa3IIhZDpGscw/jeNLuhyHcwkUNXQ7tENb6/uZCluaAEZ9D0N1BhBtaufgWxIIYmkgNBFMhS9MdYpX60gc+P77ePj++3iQag06v1AFpLcpi2uvc8fL6/N6yIbloha2UEJxtenCIu3gYqnrYmofTNdGQtfXUsgVcS/QPIcvnz++/D7/UDl0tBgv3vFDTxuSpE7/zUULWdZpOh3H8bzTWdABa/ZV0iAPRKSGlorQQpGaAZKe9oQAojnGgjPTakJolyPlyHIjuoqA5w0dbFI75reiwNbIo1smaQ1Joj8oYuSMVKbtyVC+dINYsOR2NOJCImNay5kRBXZhEy6x82J8xRBHA1Sst79Hi+iKrvVpOsfhwEasgKO7wQZ0riOJtY3voE1EMh/+P5wi0dByIwx2uHWF7xF4cQBR3kFRNU+IU1/GSp+Cr6xCfUqcgFpqtO39ucZR1DjmM4+l8OQ4lHYyWIkvOPf69mmRZTpgW1946TeeQl9fn95xRH34m528kwpxELRMCd+oEKWxp0FyQViN5q8KxZlk5xHYfa5AIXVL7+IdxPImHLO7JXsIp3BlX6nqihaHjfDkO3E7RJlU8rhFUPGT5cIqiFbq43xWm4hCrtC4Wr9MkP4e0YitZ12YEIbIvikqW5dMi7lsXZVMOsYxLGNQFaXH4zrJLVAVp+aC+VVEg0l6rnceJS6nVQ1YrEHchc1Ct1B2chySsCuFQF2TuIdMS0MQID0nkoB6yOCd2tH15x5r/T90hIRwLjtpOmRMgxynqDgk5X46D5QMStQfs4ATZO3Ahy1ESurRDlWPJCanQBeuQ3LCFIkIuS6/ogHUI0Y9LnDiha5DFKNldhBckhsVn5nPrEJNbuLEDEn7tgSbOWmDnkBTIaXGNO4hAVns5kXq/V05NUXIowqRDtM90tTyAbU6QXDE017Rq3p21uZAlQezpp5ozW82eoJIAbULn/rIXc4IQ4YnCiUlBiOzXG3OYq9R9Ulu/c4LF6gTNwjJsj1mHEOU/XOp2JWPpKtrbjEw7JCSWEufONxqv4IgNBtMOCamZ7FGcsilBiMq3gKUdMjcANhWySkEJV0QbdIgFUuFx94KgvU9r14IghSrHrgWRpp/LYmD3L5+RxO/ssJJPnTkuOY+c+/me9maQ+mqM3Hc45t6rC8IE13dU7TpkcZIKb2uu0wVhJOz8koSgC8JM7QNI/wBevbFTEoeZBAAAAABJRU5ErkJggg==",[[19.96666666666667,-105.3583333333333],[19.1751484312371,-104.5011310358463]],null,"GRS in situ",{"tileSize":256,"zIndex":1,"minZoom":0,"opacity":1}]},{"method":"addLegend","args":[{"colors":["#cfcccc80","#45b320","#7570b3"],"labels":["Background area","Buffered Area","Buffered Area within a protected area"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"topright","type":"unknown","title":null,"extra":null,"layerId":null,"className":"info legend","group":"GRS in situ"}]},{"method":"addControl","args":["<div style='\n        background: white; \n        padding: 6px 8px; \n        border-radius: 5px; \n        box-shadow: 0 1px 5px rgba(0,0,0,0.4); \n        font-family: sans-serif;\n      '>\n        <strong>ERS Score: 100 <\/strong> <br> No Map Elements\n      <\/div>","bottomleft",null,"info legend"]},{"method":"addLayersControl","args":[[],["Buffered Area","SRS in situ","GRS in situ","ERS in situ","Missing ecoregions","All ecoregions"],{"collapsed":false,"autoZIndex":false,"position":"topleft"}]},{"method":"hideGroup","args":[["SRS in situ","ERS in situ","All ecoregions"]]}],"limits":{"lat":[17.93,21.7],"lng":[-106.66,-102.13]}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <div id="in-situ-conservation-ecoregions-table" class="section level3">
 <h3><em>In situ</em> conservation ecoregions table</h3>
@@ -8416,8 +8363,8 @@ buffer area of the taxon. The column ERS in situ gap ecoregion denotes
 (true) if an ecoregion overlaps with the 50 km buffer area but none of
 that area is within a protected area, and is thus considered a gap in
 <em>in situ</em> conservation.</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-1cb281c643f12ff22c85" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-1cb281c643f12ff22c85">{"x":{"filter":"none","vertical":false,"data":[[false],[10405],["Jalisco Dry Forests"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>ERS in situ gap ecoregion<\/th>\n      <th>Unique ID<\/th>\n      <th>Ecoregion name<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":1},{"name":"ERS in situ gap ecoregion","targets":0},{"name":"Unique ID","targets":1},{"name":"Ecoregion name","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-b3090931003b0f5ddb0e" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b3090931003b0f5ddb0e">{"x":{"filter":"none","vertical":false,"data":[[false],[10405],["Jalisco Dry Forests"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>ERS in situ gap ecoregion<\/th>\n      <th>Unique ID<\/th>\n      <th>Ecoregion name<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":1},{"name":"ERS in situ gap ecoregion","targets":0},{"name":"Unique ID","targets":1},{"name":"Ecoregion name","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <p><br></p>
 <p><br></p>
@@ -8429,16 +8376,16 @@ that area is within a protected area, and is thus considered a gap in
 <p>The table below displays all conservation gap analysis scores,
 providing a comparison of the <em>ex situ</em> and <em>in situ</em>
 conservation scores.</p>
-<div class="datatables html-widget html-fill-item" id="htmlwidget-5bdd7f2e41f06f7706b7" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-5bdd7f2e41f06f7706b7">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[0],[0],[0],[0],["UP"],[100],[13.01],[100],[71],["MP"],[35.5],["HP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Ex situ Sampling Representativeness Score<\/th>\n      <th>Ex situ Geographic Representativeness Score<\/th>\n      <th>Ex situ Ecological Representativeness Score<\/th>\n      <th>Ex situ Final Conservation Score<\/th>\n      <th>Ex situ Conservation Priority<\/th>\n      <th>In situ Sampling Representativeness Score<\/th>\n      <th>In situ Geographic Representativeness Score<\/th>\n      <th>In situ Ecological Representativeness Score<\/th>\n      <th>In situ Final Conservation Score<\/th>\n      <th>In situ Conservation Priority<\/th>\n      <th>Final Conservation Score Mean<\/th>\n      <th>Combined Conservation Priority<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,6,7,8,9,11]},{"name":"Taxon","targets":0},{"name":"Ex situ Sampling Representativeness Score","targets":1},{"name":"Ex situ Geographic Representativeness Score","targets":2},{"name":"Ex situ Ecological Representativeness Score","targets":3},{"name":"Ex situ Final Conservation Score","targets":4},{"name":"Ex situ Conservation Priority","targets":5},{"name":"In situ Sampling Representativeness Score","targets":6},{"name":"In situ Geographic Representativeness Score","targets":7},{"name":"In situ Ecological Representativeness Score","targets":8},{"name":"In situ Final Conservation Score","targets":9},{"name":"In situ Conservation Priority","targets":10},{"name":"Final Conservation Score Mean","targets":11},{"name":"Combined Conservation Priority","targets":12}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-2b495e4d16ab5ada2d3f" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2b495e4d16ab5ada2d3f">{"x":{"filter":"none","vertical":false,"data":[["Vitis rubriflora"],[0],[0],[0],[0],["UP"],[100],[13.01],[100],[71],["MP"],[35.5],["HP"]],"container":"<table class=\"compact\">\n  <thead>\n    <tr>\n      <th>Taxon<\/th>\n      <th>Ex situ Sampling Representativeness Score<\/th>\n      <th>Ex situ Geographic Representativeness Score<\/th>\n      <th>Ex situ Ecological Representativeness Score<\/th>\n      <th>Ex situ Final Conservation Score<\/th>\n      <th>Ex situ Conservation Priority<\/th>\n      <th>In situ Sampling Representativeness Score<\/th>\n      <th>In situ Geographic Representativeness Score<\/th>\n      <th>In situ Ecological Representativeness Score<\/th>\n      <th>In situ Final Conservation Score<\/th>\n      <th>In situ Conservation Priority<\/th>\n      <th>Final Conservation Score Mean<\/th>\n      <th>Combined Conservation Priority<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"className":"dt-right","targets":[1,2,3,4,6,7,8,9,11]},{"name":"Taxon","targets":0},{"name":"Ex situ Sampling Representativeness Score","targets":1},{"name":"Ex situ Geographic Representativeness Score","targets":2},{"name":"Ex situ Ecological Representativeness Score","targets":3},{"name":"Ex situ Final Conservation Score","targets":4},{"name":"Ex situ Conservation Priority","targets":5},{"name":"In situ Sampling Representativeness Score","targets":6},{"name":"In situ Geographic Representativeness Score","targets":7},{"name":"In situ Ecological Representativeness Score","targets":8},{"name":"In situ Final Conservation Score","targets":9},{"name":"In situ Conservation Priority","targets":10},{"name":"Final Conservation Score Mean","targets":11},{"name":"Combined Conservation Priority","targets":12}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 <p><br></p>
 <div id="conservation-scores" class="section level2">
 <h2>Conservation scores</h2>
 <p>The figure below displays all conservation gap analysis scores,
 providing a comparison of the <em>ex situ</em> and <em>in situ</em>
 conservation scores.</p>
-<div class="plotly html-widget html-fill-item" id="htmlwidget-aa47eb90dc37a7e4ddde" style="width:100%;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-aa47eb90dc37a7e4ddde">{"x":{"visdat":{"1c4f4213d5e940":["function () ","plotlyVisDat"]},"cur_data":"1c4f4213d5e940","attrs":{"1c4f4213d5e940":{"x":{},"y":{},"color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":60,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"","tickangle":0,"categoryorder":"array","categoryarray":["SRS","GRS","ERS","FCS","Combined Final<br>Conservation Score"],"tickmode":"array","tickvals":["SRS","GRS","ERS","FCS","Combined Final<br>Conservation Score"],"ticktext":["              SRS","              GRS","              ERS","              FCS","Combined Final<br>Conservation Score"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","range":[0,100]},"barmode":"group","bargroupgap":0,"hovermode":"compare","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Combined Final<br>Conservation Score"],"y":[35.501403420602031],"type":"bar","name":"Combined conservation score","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["SRS","GRS","ERS","FCS"],"y":[0,0,0,0],"type":"bar","name":"ex situ","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["SRS","GRS","ERS","FCS"],"y":[100,13.008420523612187,100,71.002806841204062],"type":"bar","name":"in situ","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-1ce779416afd8f97fdde" style="width:100%;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-1ce779416afd8f97fdde">{"x":{"visdat":{"1deb7e6741719e":["function () ","plotlyVisDat"]},"cur_data":"1deb7e6741719e","attrs":{"1deb7e6741719e":{"x":{},"y":{},"color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":60,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"","tickangle":0,"categoryorder":"array","categoryarray":["SRS","GRS","ERS","FCS","Combined Final<br>Conservation Score"],"tickmode":"array","tickvals":["SRS","GRS","ERS","FCS","Combined Final<br>Conservation Score"],"ticktext":["              SRS","              GRS","              ERS","              FCS","Combined Final<br>Conservation Score"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","range":[0,100]},"barmode":"group","bargroupgap":0,"hovermode":"compare","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":["Combined Final<br>Conservation Score"],"y":[35.501403420602031],"type":"bar","name":"Combined conservation score","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["SRS","GRS","ERS","FCS"],"y":[0,0,0,0],"type":"bar","name":"ex situ","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["SRS","GRS","ERS","FCS"],"y":[100,13.008420523612187,100,71.002806841204062],"type":"bar","name":"in situ","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p><em>Note: Score values of zero will not appear on the chart.</em></p>
 </div>
 <div id="definitions-of-conservation-gap-analysis-scores" class="section level2">
